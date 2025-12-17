@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Delete Transaction{% endblock %}
+{% block content %}
+
+<h1>Delete a Transaction</h1>
+<form method="POST">
+  <label for="index">Select a transaction:</label>
+  <select name="index" required>
+    {% for idx, desc in choices %}
+      <option value="{{ idx }}">{{ desc }}</option>
+    {% endfor %}
+  </select><br><br>
+  <button type="submit">Delete</button>
+</form>
+<a href="{{ url_for('home') }}">Back to Home</a>
+
+{% endblock %}

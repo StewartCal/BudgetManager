@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Start Up{% endblock %}
+{% block content %}
+
+<h1>Select Budget File</h1>
+<form action="{{ url_for('startup') }}" method="POST" enctype="multipart/form-data">
+  <label for="file">Upload Budget File (.json):</label>
+  <input type="file" name="file" accept=".json" required>
+  <button type="submit">Load Budget</button>
+</form>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <ul>
+      {% for message in messages %}
+        <li style="color: red;">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+{% endblock %}

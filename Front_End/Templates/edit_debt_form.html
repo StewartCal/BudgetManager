@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Edit Debt{% endblock %}
+{% block content %}
+
+<h1>Edit Debt</h1>
+<form method="POST">
+  Name: {{ debt.get_name() }}<br>
+  Total Amount: <input type="number" step="0.01" name="total" value="{{ debt.get_total_amount() }}" required><br>
+  Amount Paid: <input type="number" step="0.01" name="paid" value="{{ debt.get_amount_paid() }}" required><br>
+  <button type="submit">Save Changes</button>
+</form>
+<a href="{{ url_for('edit_debt_select') }}">Back</a>
+
+{% endblock %}

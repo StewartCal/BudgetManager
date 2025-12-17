@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Category Summary{% endblock %}
+{% block content %}
+
+<!doctype html>
+<html>
+<head><title>Category Summary</title></head>
+<body>
+  <h1>{{ summary.category }} Spending</h1>
+  <p>Total: ${{ '%.2f' % summary.total }}</p>
+  {% if summary.limit is not none %}
+    <p>Budget Limit: ${{ '%.2f' % summary.limit }}</p>
+  {% endif %}
+  <ul>
+    {% for t in summary.transactions %}
+      <li>${{ '%.2f' % t.amount }} - {{ t.description }} on {{ t.date }}</li>
+    {% endfor %}
+  </ul>
+  <a href="{{ url_for('category_summary') }}">Back</a> |
+  <a href="{{ url_for('home') }}">Home</a>
+</body>
+</html>
+
+{% endblock %}

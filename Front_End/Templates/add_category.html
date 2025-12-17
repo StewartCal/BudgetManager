@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Add Category{% endblock %}
+{% block content %}
+
+<!doctype html>
+<html>
+<head><title>Add Category</title></head>
+<body>
+  <h1>Add a Category</h1>
+  <form method="POST">
+    Name: <input type="text" name="name" required><br>
+    Budget Limit: <input type="number" step="0.01" name="limit" required><br>
+    <button type="submit">Add</button>
+  </form>
+  <a href="{{ url_for('home') }}">Back to Summary</a>
+</body>
+</html>
+
+{% endblock %}

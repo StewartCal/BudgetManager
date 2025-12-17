@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Edit Category{% endblock %}
+{% block content %}
+
+<h1>Edit Category</h1>
+<form method="POST">
+  Category: {{ category.get_name() }}<br>
+  New Limit: <input type="number" name="limit" step="0.01" value="{{ category.get_budget_limit() }}" required><br>
+  <button type="submit">Save Changes</button>
+</form>
+<a href="{{ url_for('edit_category_select') }}">Back</a>
+
+{% endblock %}
